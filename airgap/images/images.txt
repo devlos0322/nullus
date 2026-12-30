@@ -3,7 +3,7 @@
 # Regenerate whenever chart deps or app versions change.
 # Format : <registry>/<repo>:<tag>, one per line. Blank / "#" lines ignored.
 # CI     : MODE=check ./00-generate-images.sh blocks drift.
-# installer-values-sha256: 76a19d8f73f2056b0383eddd62269420b2196fedf991204db0c7a21f2c7ca1f1
+# installer-values-sha256: 6889971d6db3b4073b0b49d9068eb493469bb6dccc618e8c64441f6038f645f9
 
 # --- Nullus app + chart dependency images (rendered from chart) ---
 busybox:1.37
@@ -59,7 +59,7 @@ jenkins/inbound-agent:3385.vf1123fb_515da_-1
 openbao/openbao:2.5.5
 opensearchproject/opensearch:2.16.0
 otel/opentelemetry-collector-contrib:0.90.0
-public.ecr.aws/docker/library/redis:7.4.1-alpine
+public.ecr.aws/docker/library/redis:7.4.2-alpine
 quay.io/argoproj/argocd:v2.13.4
 quay.io/jetstack/cert-manager-cainjector:v1.16.3
 quay.io/jetstack/cert-manager-controller:v1.16.3
