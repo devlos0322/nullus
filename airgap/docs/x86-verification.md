@@ -84,7 +84,7 @@
 - 목록 재생성: `airgap/images/README.md` 참조(helm template + 인프라 이미지).
 
 ### 3-2. 차트 (카탈로그 15종, `airgap/helm/charts-catalog/`)
-cert-manager v1.16.3 · metrics-server 3.12.2 · minio 5.4.0 · gitlab 8.7.2 · gitlab-runner 0.72.0 · argo-cd 7.7.16 · kube-prometheus-stack 69.3.0 · grafana 8.9.0 · loki 2.10.3 · opensearch 2.22.0 · opentelemetry-collector 0.75.0 · keycloak 24.4.5 · harbor 1.15.0 · gateway-helm v1.4.3 · postgresql 16.7.21.
+cert-manager v1.16.3 · metrics-server 3.12.2 · minio 5.4.0 · gitlab 8.7.2 · gitlab-runner 0.72.0 · argo-cd 7.7.23 · kube-prometheus-stack 69.3.0 · grafana 8.9.0 · loki 2.10.3 · opensearch 2.22.0 · opentelemetry-collector 0.75.0 · keycloak 24.4.5 · harbor 1.15.0 · gateway-helm v1.4.3 · postgresql 16.7.21.
 - 코어 차트: `airgap/helm/nullus-0.1.0.tgz` + `values-airgap.yaml`.
 
 ### 3-3. 번들 구성 (`dist/nullus-airgap-bundle-<date>.tar.gz`, ~6.2GB)

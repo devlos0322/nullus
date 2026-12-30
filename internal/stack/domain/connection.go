@@ -251,8 +251,8 @@ const (
 	SeaweedFSChartVersion = "4.48.0"
 	SeaweedFSAppVersion   = "4.48"
 
-	ArgoCDChartVersion = "7.7.16"
-	ArgoCDAppVersion   = "v2.13.3"
+	ArgoCDChartVersion = "7.7.23"
+	ArgoCDAppVersion   = "v2.13.4"
 
 	// kube-prometheus-stack 의 appVersion 은 prometheus-operator 버전(v0.80.0)이라
 	// 그대로 쓰면 화면에 오퍼레이터 버전이 Prometheus 버전인 양 뜬다. 사용자가

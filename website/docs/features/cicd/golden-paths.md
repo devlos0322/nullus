@@ -46,7 +46,7 @@
     `gitlab-harbor-v1`·`empty-template-v1` 같은 11개 항목은 **별개**입니다.
     그쪽은 데이터베이스 테이블(`golden_path_templates`)이고
     `/api/v1/stacks/templates` 가 서비스합니다. 여기 세 개와 섞지 마세요.
-    도구 버전도 두 쪽이 어긋나 있습니다(예: Argo CD Helm 7.7.2 vs 7.7.16).
+    도구 버전도 두 쪽이 어긋나 있습니다(예: Argo CD Helm 7.7.2 vs 7.7.23).
 
 !!! warning "GitHub 골든패스는 레지스트리가 바뀝니다"
     `github-argocd-v1` 을 고르면 GHCR 이 스택 설정으로 옮겨지지 않고 기본

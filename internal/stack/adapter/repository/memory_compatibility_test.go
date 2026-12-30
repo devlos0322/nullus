@@ -41,7 +41,7 @@ func TestMemoryCompatibilityRepository_GetByID(t *testing.T) {
 	m, err := repo.GetByID(context.Background(), "gitlab-allinone-v1")
 	require.NoError(t, err)
 	assert.Equal(t, "GitLab All-in-One", m.Name)
-	assert.Equal(t, "verified", m.Status)
+	assert.Equal(t, "untested", m.Status)
 }
 
 func TestMemoryCompatibilityRepository_GetByID_NotFound(t *testing.T) {
@@ -141,7 +141,7 @@ func TestMemoryCompatibilityRepository_ToolV2Fields(t *testing.T) {
 	repo := NewMemoryCompatibilityRepository()
 	ctx := context.Background()
 
-	t.Run("verified matrix has stable tier and amd64-only GitLab", func(t *testing.T) {
+	t.Run("matrix has stable tier and amd64-only GitLab", func(t *testing.T) {
 		m, err := repo.GetByID(ctx, "gitlab-allinone-v1")
 		require.NoError(t, err)
 
@@ -158,10 +158,10 @@ func TestMemoryCompatibilityRepository_ToolV2Fields(t *testing.T) {
 		assert.True(t, argocd.SupportsArch("arm64"))
 	})
 
-	t.Run("external-only matrix is verified and imposes no arch limit", func(t *testing.T) {
+	t.Run("external-only matrix imposes no arch limit", func(t *testing.T) {
 		m, err := repo.GetByID(ctx, "github-argocd-v1")
 		require.NoError(t, err)
-		assert.Equal(t, "verified", m.Status)
+		assert.Equal(t, "untested", m.Status)
 
 		// 레지스트리가 GHCR 로 바뀌면서 이 조합에는 amd64 전용 도구가 없다.
 		// Harbor 의 amd64 제약을 남겨두면 arm64 클러스터에서 호환성 검사가
@@ -171,7 +171,7 @@ func TestMemoryCompatibilityRepository_ToolV2Fields(t *testing.T) {
 		require.True(t, ok)
 		assert.Equal(t, "GHCR", ghcr.Name)
 		assert.Equal(t, "external", ghcr.HelmVersion, "GHCR 은 클러스터에 설치되지 않는다")
-		assert.Equal(t, "stable", ghcr.Tier, "verified 행렬의 도구는 stable 티어를 물려받는다")
+		assert.Equal(t, "stable", ghcr.Tier)
 		assert.Equal(t, []string{"amd64", "arm64"}, ghcr.ArchSupport)
 		assert.True(t, ghcr.SupportsArch("arm64"))
 

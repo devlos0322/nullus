@@ -23,6 +23,29 @@ func (s *stubClusterReader) GetClusterSummary(_ context.Context, _ string) (*por
 	return s.summary, s.err
 }
 
+// verifiedCatalogRepo 는 출하 카탈로그의 매트릭스를 verified 로 본다.
+//
+// verified 분기를 시험하는 테스트가 카탈로그의 실제 검증 상태에 기대면, 도구 버전을 올려
+// 상태가 untested 로 내려갈 때마다 관계없이 깨진다.
+type verifiedCatalogRepo struct {
+	*repository.MemoryCompatibilityRepository
+}
+
+func newVerifiedCatalogRepo() verifiedCatalogRepo {
+	return verifiedCatalogRepo{repository.NewMemoryCompatibilityRepository()}
+}
+
+func (r verifiedCatalogRepo) Validate(ctx context.Context, tools map[string]string) (*domain.CompatibilityMatrix, error) {
+	m, err := r.MemoryCompatibilityRepository.Validate(ctx, tools)
+	if err != nil {
+		return nil, err
+	}
+	if m.Source == domain.MatrixSourceCatalog {
+		m.Status = "verified"
+	}
+	return m, nil
+}
+
 // hasCode returns true when any issue has the given code.
 func hasCode(issues []ValidationIssue, code string) bool {
 	for _, i := range issues {
@@ -96,7 +119,7 @@ func TestValidateCompatibility_GitHubArgoCD(t *testing.T) {
 	require.NoError(t, err)
 	assert.True(t, out.Compatible)
 	assert.NotNil(t, out.Matrix)
-	assert.Equal(t, "verified", out.Matrix.Status)
+	assert.Equal(t, "untested", out.Matrix.Status)
 }
 
 // ---------------------------------------------------------------------------
@@ -107,7 +130,7 @@ func TestValidateCompatibility_GitHubArgoCD(t *testing.T) {
 // and the matrix status is verified, so the gate should stay at pass with no
 // TOOL_ARCH_UNSUPPORTED issue.
 func TestValidateCompatibility_Arch_SingleAMD64Cluster_Passes(t *testing.T) {
-	repo := repository.NewMemoryCompatibilityRepository()
+	repo := newVerifiedCatalogRepo()
 	uc := NewValidateCompatibility(repo)
 
 	out, err := uc.Execute(context.Background(), ValidateCompatibilityInput{
@@ -220,7 +243,7 @@ func TestValidateCompatibility_Arch_UntestedMatrixMixedCluster_StaysWarn(t *test
 // 남아 있다는 뜻이다 — 그 제약은 arm64 노드가 섞인 클러스터에서 설치할 수도 없는
 // 도구를 이유로 배포를 막는다.
 func TestValidateCompatibility_GitHubGHCRPassesOnMixedArchCluster(t *testing.T) {
-	repo := repository.NewMemoryCompatibilityRepository()
+	repo := newVerifiedCatalogRepo()
 	uc := NewValidateCompatibility(repo)
 
 	out, err := uc.Execute(context.Background(), ValidateCompatibilityInput{
@@ -242,7 +265,7 @@ func TestValidateCompatibility_GitHubGHCRPassesOnMixedArchCluster(t *testing.T) 
 // ClusterID resolves through ClusterReader. When the admin DB reports
 // amd64-only the gate should pass for a GitLab-only verified matrix.
 func TestValidateCompatibility_Arch_ResolvesViaClusterID(t *testing.T) {
-	repo := repository.NewMemoryCompatibilityRepository()
+	repo := newVerifiedCatalogRepo()
 	reader := &stubClusterReader{summary: &port.ClusterSummary{
 		ID:                "cluster-1",
 		NodeArchitectures: []string{"amd64"},
@@ -268,7 +291,7 @@ func TestValidateCompatibility_Arch_ResolvesViaClusterID(t *testing.T) {
 // downgrade pass → warn. This matches the "arch unknown" policy the
 // handler exposes as "Refresh discovery to continue."
 func TestValidateCompatibility_Arch_ClusterIDButUnknownArchs_Warns(t *testing.T) {
-	repo := repository.NewMemoryCompatibilityRepository()
+	repo := newVerifiedCatalogRepo()
 	reader := &stubClusterReader{summary: &port.ClusterSummary{
 		ID:                "cluster-2",
 		NodeArchitectures: nil, // never discovered
@@ -322,7 +345,7 @@ func TestValidateCompatibility_PersistedMode_LoadsStackTools(t *testing.T) {
 		NodeArchitectures: []string{"amd64"},
 	}}
 	uc := NewValidateCompatibility(
-		repository.NewMemoryCompatibilityRepository(),
+		newVerifiedCatalogRepo(),
 		WithClusterReader(reader),
 		WithStackRepository(stackRepo),
 	)
@@ -367,7 +390,7 @@ func TestValidateCompatibility_PersistedMode_DerivesToolsFromConfigSelections(t 
 
 	reader := &stubClusterReader{summary: &port.ClusterSummary{ID: "cluster-1", NodeArchitectures: []string{"amd64"}}}
 	uc := NewValidateCompatibility(
-		repository.NewMemoryCompatibilityRepository(),
+		newVerifiedCatalogRepo(),
 		WithClusterReader(reader),
 		WithStackRepository(stackRepo),
 	)
@@ -381,7 +404,7 @@ func TestValidateCompatibility_PersistedMode_DerivesToolsFromConfigSelections(t 
 func TestValidateCompatibility_PersistedMode_StackNotFound(t *testing.T) {
 	stackRepo := repository.NewMemoryStackRepository()
 	uc := NewValidateCompatibility(
-		repository.NewMemoryCompatibilityRepository(),
+		newVerifiedCatalogRepo(),
 		WithStackRepository(stackRepo),
 	)
 
@@ -403,7 +426,7 @@ func TestValidateCompatibility_PersistedMode_ClusterIDFallbackTriggersArchCheck(
 		NodeArchitectures: []string{"amd64", "arm64"},
 	}}
 	uc := NewValidateCompatibility(
-		repository.NewMemoryCompatibilityRepository(),
+		newVerifiedCatalogRepo(),
 		WithClusterReader(reader),
 		WithStackRepository(stackRepo),
 	)
@@ -421,7 +444,7 @@ func TestValidateCompatibility_PersistedMode_ExplicitToolsOverrideStack(t *testi
 		{Category: "source_repository", Name: "Jenkins-doesnt-exist"},
 	})
 	uc := NewValidateCompatibility(
-		repository.NewMemoryCompatibilityRepository(),
+		newVerifiedCatalogRepo(),
 		WithStackRepository(stackRepo),
 	)
 
@@ -455,7 +478,7 @@ func TestValidateCompatibility_PersistedMode_NoToolsConfigured_SkipsAsPass(t *te
 	require.NoError(t, stackRepo.Create(context.Background(), stack))
 
 	uc := NewValidateCompatibility(
-		repository.NewMemoryCompatibilityRepository(),
+		newVerifiedCatalogRepo(),
 		WithStackRepository(stackRepo),
 	)
 

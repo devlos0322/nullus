@@ -42,7 +42,7 @@ func newRetryEcho(
 	compatRepo := stackrepo.NewMemoryCompatibilityRepository()
 	seedUntestedMatrix(t, compatRepo)
 	validate := usecase.NewValidateCompatibility(
-		compatRepo,
+		verifiedCatalogRepo{compatRepo},
 		usecase.WithClusterReader(reader),
 		usecase.WithStackRepository(stackRepo),
 	)

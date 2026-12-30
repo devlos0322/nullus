@@ -207,7 +207,7 @@ nullus-airgap-bundle-<version>/
 │   │   ├── minio-5.4.0.tgz                  ← 오브젝트 스토리지 (charts.min.io)
 │   │   ├── gitlab-8.7.2.tgz                 ← 소스 저장소 (embedded GitLab)
 │   │   ├── gitlab-runner-0.72.0.tgz         ← GitLab CI runner
-│   │   ├── argo-cd-7.7.16.tgz               ← GitOps CD
+│   │   ├── argo-cd-7.7.23.tgz               ← GitOps CD
 │   │   ├── kube-prometheus-stack-69.3.0.tgz ← Prometheus + AlertManager + operator
 │   │   ├── grafana-8.9.0.tgz                ← 대시보드
 │   │   ├── loki-2.10.3.tgz                  ← 로그 수집
@@ -266,7 +266,7 @@ WAIT=1 bash scripts/27-install-stacks.sh certmanager
 | `minio` | nullus-minio | nullus | 5.4.0 |
 | `gitlab` | gitlab | gitlab | 8.7.2 |
 | `gitlab-runner` | gitlab-runner | nullus | 0.72.0 |
-| `argocd` | argo-cd | nullus | 7.7.16 |
+| `argocd` | argo-cd | nullus | 7.7.23 |
 | `prometheus` | kps | nullus-monitoring | 69.3.0 |
 | `grafana` | grafana | nullus | 8.9.0 |
 | `loki` | loki | nullus | 2.10.3 |

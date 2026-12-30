@@ -78,7 +78,7 @@ Harbor 와 Nexus 만 어긋나지 않았는데, 그 둘만 `domain` 상수를 �
 | `container_registry` | Harbor | `1.15.0` | `2.11.0` | `1.27` | `amd64,arm64` (arm64 는 대체 이미지) |
 | `package_registry` | Nexus | `64.2.0` | `3.76.1` | `1.27` | `amd64` |
 | `storage_backend` | MinIO | `5.4.0` | `RELEASE.2024-12-18T13-15-44Z` | `1.26` | `amd64,arm64` |
-| `cd_tool` | Argo CD | `7.7.16` | `v2.13.3` | `1.26` | `amd64,arm64` |
+| `cd_tool` | Argo CD | `7.7.23` | `v2.13.4` | `1.26` | `amd64,arm64` |
 | `monitoring_collection` | Prometheus | `69.3.0` | `v3.1.0` | `1.26` | `amd64,arm64` |
 | `monitoring_visualization` | Grafana | `8.9.0` | `11.5.1` | `1.26` | `amd64,arm64` |
 | `source_repository` | GitHub | `external` | `external` | `1.27` | `amd64,arm64` |
@@ -93,11 +93,11 @@ GitLab 차트 하나가 소스 저장소·CI·레지스트리를 겸하므로 �
 
 ### 4.1 `gitlab-allinone-v1` — GitLab All-in-One
 
-GitLab CE를 중심으로 소스 저장소 / CI / 레지스트리를 한 패키지에서 제공한다. 상태 `verified`, 모든 도구 `Tier=stable`. amd64 전용이므로 Pre-Deploy Gate는 arm64 대상 클러스터 선택 시 `fail` 이다.
+GitLab CE를 중심으로 소스 저장소 / CI / 레지스트리를 한 패키지에서 제공한다. 상태 `untested`(Argo CD 7.7.23 조합 검증 전), GitLab·Argo CD 등 기존 도구는 `Tier=stable`. amd64 전용이므로 Pre-Deploy Gate는 arm64 대상 클러스터 선택 시 `untested` 인 동안 `warn`, `verified` 면 `fail` 이다.
 
 ### 4.2 `gitlab-argocd-v1` — GitLab + Argo CD
 
-GitLab CE 차트는 동일하고 CD를 Argo CD로 대체한 구성이다. GitOps 패턴을 선호하는 팀 대상. 상태 `verified`.
+GitLab CE 차트는 동일하고 CD를 Argo CD로 대체한 구성이다. GitOps 패턴을 선호하는 팀 대상. 상태 `untested`(Argo CD 7.7.23 조합 검증 전).
 
 ### 4.3 `github-argocd-v1` — GitHub + Argo CD
 

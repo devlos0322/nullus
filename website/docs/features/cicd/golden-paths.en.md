@@ -49,7 +49,7 @@ change between requests.
     **separate**. Those live in a database table (`golden_path_templates`) and are
     served by `/api/v1/stacks/templates`. Don't mix them up with the three here.
     The tool versions also differ between the two (e.g. Argo CD Helm 7.7.2 vs
-    7.7.16).
+    7.7.23).
 
 !!! warning "The GitHub golden path changes the registry"
     If you pick `github-argocd-v1`, GHCR is not carried over to the stack
