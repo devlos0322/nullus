@@ -60,8 +60,8 @@ tools:
     matrix_names: ["SeaweedFS"]
   argocd:
     go_const: ArgoCD
-    chart_version: "7.7.16"
-    app_version: "v2.13.3"
+    chart_version: "7.7.23"
+    app_version: "v2.13.4"
     matrix_names: ["Argo CD"]
   prometheus:
     # kube-prometheus-stack. app_version 은 차트 appVersion(prometheus-operator v0.80.0)이

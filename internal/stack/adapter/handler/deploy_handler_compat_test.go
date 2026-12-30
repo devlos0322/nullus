@@ -32,6 +32,25 @@ func (s *stubClusterReader) GetClusterSummary(_ context.Context, _ string) (*por
 	return s.summary, nil
 }
 
+// verifiedCatalogRepo 는 출하 카탈로그의 매트릭스를 verified 로 본다.
+//
+// 게이트의 verified 분기를 시험하는 테스트가 카탈로그의 실제 검증 상태에 기대면, 도구
+// 버전을 올려 상태가 untested 로 내려갈 때마다 관계없이 깨진다.
+type verifiedCatalogRepo struct {
+	*stackrepo.MemoryCompatibilityRepository
+}
+
+func (r verifiedCatalogRepo) Validate(ctx context.Context, tools map[string]string) (*domain.CompatibilityMatrix, error) {
+	m, err := r.MemoryCompatibilityRepository.Validate(ctx, tools)
+	if err != nil {
+		return nil, err
+	}
+	if m.Source == domain.MatrixSourceCatalog {
+		m.Status = "verified"
+	}
+	return m, nil
+}
+
 // newDeployEchoWithGate boots an Echo instance wired with the F8-F3 Pre-Deploy
 // Gate. The cluster reader's node architectures drive the verdict branch.
 func newDeployEchoWithGate(t *testing.T, clusterArchs []string) (*echo.Echo, *stackrepo.MemoryStackRepository) {
@@ -49,7 +68,7 @@ func newDeployEchoWithGate(t *testing.T, clusterArchs []string) (*echo.Echo, *st
 	compatRepo := stackrepo.NewMemoryCompatibilityRepository()
 	seedUntestedMatrix(t, compatRepo)
 	validate := usecase.NewValidateCompatibility(
-		compatRepo,
+		verifiedCatalogRepo{compatRepo},
 		usecase.WithClusterReader(reader),
 		usecase.WithStackRepository(stackRepo),
 	)

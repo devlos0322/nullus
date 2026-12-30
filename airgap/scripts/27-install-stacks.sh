@@ -109,7 +109,7 @@ STACK_TABLE=(
   "gitlab-postgres|nullus-postgresql|postgresql|${NAMESPACE_GITLAB}|16.7.21|gitlab-postgres"
   "gitlab|gitlab|gitlab|${NAMESPACE_GITLAB}|8.7.2|gitlab"
   "gitlab-runner|gitlab-runner|gitlab-runner|${NAMESPACE_NULLUS}|0.72.0|gitlab-runner"
-  "argocd|argo-cd|argo-cd|${NAMESPACE_NULLUS}|7.7.16|argocd"
+  "argocd|argo-cd|argo-cd|${NAMESPACE_NULLUS}|7.7.23|argocd"
   "prometheus|kps|kube-prometheus-stack|${NAMESPACE_OBSERV}|69.3.0|prometheus"
   "grafana|grafana|grafana|${NAMESPACE_NULLUS}|8.9.0|grafana"
   "loki|loki|loki|${NAMESPACE_NULLUS}|2.10.3|loki"

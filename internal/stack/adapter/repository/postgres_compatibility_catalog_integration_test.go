@@ -22,6 +22,7 @@ import (
 //   - 이미지 스캐너(Trivy)를 모든 매트릭스에 — 7aedb361 은 메모리 저장소에만 넣었다
 //   - gitlab-argocd-v1 · gitlab-allinone-v1 의 GitLab 은 amd64 전용 — 다른 GitLab 매트릭스와 같게
 //   - github-argocd-v1 의 GHCR 최소 Kubernetes 1.27
+//   - 모든 매트릭스의 Argo CD 7.7.23 과 상태 untested — 버전 상향은 카탈로그만 고친다
 func TestCatalogSync_CorrectsSeedDrift(t *testing.T) {
 	pool, cleanup := setupPostgres(t)
 	defer cleanup()
@@ -50,15 +51,24 @@ func TestCatalogSync_CorrectsSeedDrift(t *testing.T) {
 		tool.MinK8sVersion = "1.27"
 		m.Tools["container_registry"] = tool
 	}
+	argoCDPin := func(m *domain.CompatibilityMatrix) {
+		tool, ok := m.Tools["cd_tool"]
+		require.Truef(t, ok, "%s 에 cd_tool 이 없다", m.ID)
+		tool.HelmVersion, tool.AppVersion = domain.ArgoCDChartVersion, domain.ArgoCDAppVersion
+		m.Tools["cd_tool"] = tool
+		m.Status = "untested"
+	}
 	corrections := map[string][]func(*domain.CompatibilityMatrix){
-		"gitea-jenkins-argocd-lite-v1": {addTrivy},
-		"gitea-jenkins-argocd-v1":      {addTrivy},
-		"github-argocd-v1":             {addTrivy, ghcrMinK8s},
-		"gitlab-allinone-v1":           {addTrivy, gitlabAMD64Only},
-		"gitlab-argocd-otel-v1":        {addTrivy},
-		"gitlab-argocd-v1":             {addTrivy, gitlabAMD64Only},
-		"gitlab-harbor-v1":             {addTrivy},
-		"gitlab-nexus-v1":              {addTrivy},
+		"gitea-jenkins-argocd-lite-v1": {addTrivy, argoCDPin},
+		"gitea-jenkins-argocd-v1":      {addTrivy, argoCDPin},
+		"github-argocd-v1":             {addTrivy, ghcrMinK8s, argoCDPin},
+		"gitlab-allinone-v1":           {addTrivy, gitlabAMD64Only, argoCDPin},
+		"gitlab-argocd-otel-v1":        {addTrivy, argoCDPin},
+		"gitlab-argocd-sonarqube-v1":   {argoCDPin},
+		"gitlab-argocd-v1":             {addTrivy, gitlabAMD64Only, argoCDPin},
+		"gitlab-harbor-trivy-v1":       {argoCDPin},
+		"gitlab-harbor-v1":             {addTrivy, argoCDPin},
+		"gitlab-nexus-v1":              {addTrivy, argoCDPin},
 	}
 
 	seed, err := repo.GetAll(ctx)

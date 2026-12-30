@@ -1,6 +1,6 @@
 # AUTO-GENERATED — go test ./internal/stack/adapter/helm -run TestAirgapInstallerValues -update-airgap-values
 # step: installing_argocd
-# chart: argo-cd 7.7.16
+# chart: argo-cd 7.7.23
 configs:
     params:
         server.insecure: "true"

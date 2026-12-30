@@ -54,7 +54,7 @@
 
 ## 3. 카탈로그 차트 목록 (`airgap/helm/charts-catalog/`)
 
-cert-manager v1.16.3 · metrics-server 3.12.2 · minio 5.4.0 · gitlab 8.7.2 · gitlab-runner 0.72.0 · argo-cd 7.7.16 · kube-prometheus-stack 69.3.0 · grafana 8.9.0 · loki 2.10.3 · opensearch 2.22.0 · opentelemetry-collector 0.75.0 · keycloak 24.4.5 · harbor 1.15.0 · nexus-repository-manager 64.2.0 · gateway-helm v1.4.3 · postgresql 16.7.21
+cert-manager v1.16.3 · metrics-server 3.12.2 · minio 5.4.0 · gitlab 8.7.2 · gitlab-runner 0.72.0 · argo-cd 7.7.23 · kube-prometheus-stack 69.3.0 · grafana 8.9.0 · loki 2.10.3 · opensearch 2.22.0 · opentelemetry-collector 0.75.0 · keycloak 24.4.5 · harbor 1.15.0 · nexus-repository-manager 64.2.0 · gateway-helm v1.4.3 · postgresql 16.7.21
 
 전체 이미지 목록은 `airgap/images/images.txt`(71개), digest 는 `airgap/bundle/MANIFEST.txt` 참조.
 

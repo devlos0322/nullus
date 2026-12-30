@@ -39,7 +39,7 @@ export const TOOL_VERSION_CATALOG: Record<string, ToolVersionCatalogEntry> = {
   gitlab: { appVersion: 'v17.7.0', chartVersion: '8.7.2' },
   'gitlab-registry': { appVersion: 'v17.7.0', chartVersion: '8.7.2' },
   'gitlab-ci': { appVersion: 'v17.7.0', chartVersion: '8.7.2' },
-  argocd: { appVersion: 'v2.13.3', chartVersion: '7.7.16' },
+  argocd: { appVersion: 'v2.13.4', chartVersion: '7.7.23' },
   minio: { appVersion: 'RELEASE.2024-12-18T13-15-44Z', chartVersion: '5.4.0' },
   seaweedfs: { appVersion: '4.48', chartVersion: '4.48.0' },
   prometheus: { appVersion: 'v3.1.0', chartVersion: '69.3.0' },

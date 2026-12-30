@@ -16,6 +16,31 @@ import (
 
 const harborTrivySeedMigration = "000084_seed_gitlab_harbor_trivy_template.up.sql"
 
+const argoCDPinMigration = "000112_argocd_7_7_23.up.sql"
+
+// applyArgoCDPin 은 시드에 Argo CD 버전 상향을 적용한 결과다. 템플릿은 000112 가 옮긴 값을
+// SQL 에서 읽고, 매트릭스는 마이그레이션이 아니라 카탈로그 동기화가 맞추므로 기준선 상수를 쓴다.
+func applyArgoCDPin(t *testing.T, tools []domain.ToolConfig, matrix map[string]domain.ToolVersion) {
+	t.Helper()
+	raw, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "db", "migrations", argoCDPinMigration))
+	require.NoError(t, err)
+	set := regexp.MustCompile(`jsonb_build_object\('helm_version', '([^']+)', 'app_version', '([^']+)'\)`).
+		FindStringSubmatch(string(raw))
+	require.NotNil(t, set, "%s 에서 템플릿 버전을 찾지 못했다", argoCDPinMigration)
+
+	for i := range tools {
+		if tools[i].Name == "Argo CD" {
+			tools[i].HelmVersion, tools[i].AppVersion = set[1], set[2]
+		}
+	}
+	for category, tool := range matrix {
+		if tool.Name == "Argo CD" {
+			tool.HelmVersion, tool.AppVersion = domain.ArgoCDChartVersion, domain.ArgoCDAppVersion
+			matrix[category] = tool
+		}
+	}
+}
+
 // 시드 SQL 과 인메모리 저장소는 같은 템플릿을 말해야 한다.
 //
 // 개발 환경은 인메모리, 실제 설치는 DB 시드를 읽는다. gitlab-harbor-v1 은 둘이 이미
@@ -35,6 +60,7 @@ func TestSeedMigration_GitLabHarborTrivy_MatchesMemory(t *testing.T) {
 	require.NoError(t, json.Unmarshal([]byte(blocks[1][1]), &seededMatrix))
 	// 뒤 마이그레이션이 바꾼 값까지 적용해야 지금 DB 와 같다.
 	applyToolImageArchSupportMigration(t, seededMatrix)
+	applyArgoCDPin(t, seededTools, seededMatrix)
 
 	tmpl, err := NewMemoryTemplateRepository().GetByID(context.Background(), "gitlab-harbor-trivy-v1")
 	require.NoError(t, err)

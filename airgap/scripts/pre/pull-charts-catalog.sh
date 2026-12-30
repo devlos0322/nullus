@@ -56,7 +56,7 @@ CATALOG=(
   "seaweedfs|seaweedfs|https://seaweedfs.github.io/seaweedfs/helm|seaweedfs/seaweedfs|4.48.0"
   "gitlab|gitlab|https://charts.gitlab.io/|gitlab/gitlab|8.7.2"
   "gitlab-runner|gitlab|https://charts.gitlab.io/|gitlab/gitlab-runner|0.72.0"
-  "argo-cd|argo|https://argoproj.github.io/argo-helm|argo/argo-cd|7.7.16"
+  "argo-cd|argo|https://argoproj.github.io/argo-helm|argo/argo-cd|7.7.23"
   "kube-prometheus-stack|prometheus-community|https://prometheus-community.github.io/helm-charts|prometheus-community/kube-prometheus-stack|69.3.0"
   "grafana|grafana|https://grafana.github.io/helm-charts|grafana/grafana|8.9.0"
   "loki|grafana|https://grafana.github.io/helm-charts|grafana/loki|2.10.3"

@@ -74,7 +74,7 @@ config:
     storage_backend:    { name: minio,           version: latest,  enabled: true }
   pipeline:
     ci_platform: { name: gitlab-ci, version: v17.7.0, enabled: true }
-    cd_tool:     { name: argocd,    version: v2.13.3, enabled: true }
+    cd_tool:     { name: argocd,    version: v2.13.4, enabled: true }
   monitoring:
     collection:    { name: prometheus, version: v3.1.0, enabled: true }
     visualization: { name: grafana,    version: 11.5.1, enabled: true }

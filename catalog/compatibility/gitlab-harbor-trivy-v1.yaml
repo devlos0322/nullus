@@ -3,7 +3,7 @@
 # 기본으로 이미지 스캐너를 고른 템플릿(gitlab-harbor-trivy-v1)의 매트릭스.
 id: gitlab-harbor-trivy-v1
 name: "GitLab + Harbor + Trivy"
-status: verified
+status: untested # Argo CD 7.7.23 으로 올린 조합은 아직 검증하지 않았다
 kubernetes:
   min: "1.27"
   max: "1.35"
@@ -39,8 +39,8 @@ tools:
     tier: stable
   cd_tool:
     name: "Argo CD"
-    chart_version: "7.7.16"
-    app_version: "v2.13.3"
+    chart_version: "7.7.23"
+    app_version: "v2.13.4"
     min_k8s_version: "1.26"
     arch_support: [amd64, arm64]
     tier: stable

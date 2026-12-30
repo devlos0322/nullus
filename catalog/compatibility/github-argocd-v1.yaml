@@ -3,10 +3,10 @@
 # 클러스터 밖(GitHub · Actions · GHCR)과 안(Argo CD · 모니터링)이 갈려 있어 나머지
 # 매트릭스와 실패 지점이 다르다 — 파이프라인 프로비저닝이 GitHub 어댑터를 타고
 # (internal/cicd/adapter/github/), 이미지가 GHCR 로 나간다. 그 경로까지 확인한 뒤
-# verified 로 올렸다.
+# verified 로 올렸다(Argo CD 7.7.16 기준).
 id: github-argocd-v1
 name: "GitHub + Argo CD"
-status: verified
+status: untested # Argo CD 7.7.23 으로 올린 조합은 아직 검증하지 않았다
 kubernetes:
   min: "1.27"
   max: "1.35"
@@ -44,8 +44,8 @@ tools:
     tier: stable
   cd_tool:
     name: "Argo CD"
-    chart_version: "7.7.16"
-    app_version: "v2.13.3"
+    chart_version: "7.7.23"
+    app_version: "v2.13.4"
     min_k8s_version: "1.26"
     arch_support: [amd64, arm64]
     tier: stable

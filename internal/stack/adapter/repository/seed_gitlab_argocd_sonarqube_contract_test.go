@@ -29,6 +29,8 @@ func TestSeedMigration_GitLabArgoCDSonarQube_MatchesMemory(t *testing.T) {
 	require.NoError(t, json.Unmarshal([]byte(blocks[0][1]), &seededTools))
 	var seededMatrix map[string]domain.ToolVersion
 	require.NoError(t, json.Unmarshal([]byte(blocks[1][1]), &seededMatrix))
+	// 뒤에 올린 Argo CD 버전까지 적용해야 지금 DB 와 같다.
+	applyArgoCDPin(t, seededTools, seededMatrix)
 
 	tmpl, err := NewMemoryTemplateRepository().GetByID(context.Background(), "gitlab-argocd-sonarqube-v1")
 	require.NoError(t, err)

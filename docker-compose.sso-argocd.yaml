@@ -21,7 +21,7 @@ services:
     # ArgoCD 세션 캐시 전용 — 호스트 포트 미노출(충돌 방지)
 
   argocd-server:
-    image: quay.io/argoproj/argocd:v2.13.3
+    image: quay.io/argoproj/argocd:v2.13.4
     ports:
       - "8081:8080"
     # argocd-server 컨테이너 안에서 localhost → Docker 호스트(8180) 로 라우팅
